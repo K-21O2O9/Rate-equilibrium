@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge O Level Chemistry: Rates & Equilibrium</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for interactive graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 900: '#0c4a6e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        
+        /* Smooth transitions */
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
+        
+        /* Custom Scrollbar for premium feel */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Menu Overlay setup */
+        #mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 50; }
+        #mobile-menu.open { transform: translateX(0); }
+        #menu-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease-in-out; z-index: 40; }
+        #menu-overlay.open { opacity: 1; pointer-events: auto; }
+
+        /* QA Answer reveal animation */
+        .qa-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s ease; }
+        .qa-card.open .qa-answer { max-height: 500px; padding-top: 1rem; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center">
+                <button onclick="toggleMenu()" class="text-slate-600 hover:text-brand-600 focus:outline-none p-2 mr-2 rounded-lg hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight flex items-center">
+                    <i class="fa-solid fa-flask text-brand-600 mr-3"></i> O Level Chemistry
+                </h1>
+            </div>
+            <div class="hidden md:flex text-sm font-medium text-slate-500">
+                <i class="fa-solid fa-book-open mr-2 mt-1"></i> Syllabus 5070 (2026-2028)
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu (Hamburger) -->
+    <div id="menu-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="toggleMenu()"></div>
+    <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-80 bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+            <h2 class="text-white font-bold text-lg"><i class="fa-solid fa-compass text-brand-500 mr-2"></i> Navigation</h2>
+            <button onclick="toggleMenu()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto custom-scrollbar py-4">
+            <ul class="space-y-1">
+                <li>
+                    <button onclick="navigate('home')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="home">
+                        <i class="fa-solid fa-file-alt w-6"></i> Resume / Main Page
+                    </button>
+                </li>
+                
+                <li class="pt-6 pb-2 px-6"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Foundation</span></li>
+                <li>
+                    <button onclick="navigate('energetics')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="energetics">
+                        <i class="fa-solid fa-fire-flame-curved w-6 text-orange-500"></i> Chemical Energetics
+                    </button>
+                </li>
+
+                <li class="pt-6 pb-2 px-6"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kinetics</span></li>
+                <li>
+                    <button onclick="navigate('rate-intro')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="rate-intro">
+                        <i class="fa-solid fa-stopwatch w-6 text-brand-500"></i> Rate of Reaction
+                    </button>
+                </li>
+
+                <li class="pt-6 pb-2 px-6"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Reversibility</span></li>
+                <li>
+                    <button onclick="navigate('equilibrium')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="equilibrium">
+                        <i class="fa-solid fa-scale-balanced w-6 text-emerald-500"></i> Equilibrium
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('lechatelier')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="lechatelier">
+                        <i class="fa-solid fa-arrows-left-right w-6 text-purple-500"></i> Le Chatelier's Principle
+                    </button>
+                </li>
+                <li>
+                    <button onclick="navigate('industrial')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 focus:bg-slate-800 transition-colors flex items-center text-slate-300 hover:text-white" data-target="industrial">
+                        <i class="fa-solid fa-industry w-6 text-yellow-500"></i> Industrial Processes
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="p-6 border-t border-slate-800 bg-slate-950 text-center">
+            <p class="text-slate-400 font-bold text-sm tracking-widest flex items-center justify-center">
+                <i class="fa-solid fa-crown text-yellow-500 mr-2"></i>
+                Made by K210209♤ studios
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- ==========================================
+             SECTION: HOME / RESUME (NON-INTERACTIVE)
+             ========================================== -->
+        <section id="home" class="content-section">
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-md border border-slate-200">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Mastering Chemical Dynamics</h2>
+                    <p class="text-lg text-slate-600">A comprehensive, premium study guide covering Sections 5 and 6 of the Cambridge O Level Chemistry (5070) Syllabus.</p>
+                </div>
+
+                <div class="bg-brand-50 border-l-4 border-brand-500 p-6 rounded-r-xl mb-12 shadow-sm">
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">How to use this guide</h3>
+                    <p class="text-brand-800">This main page acts as a syllabus resume. <strong>Open the hamburger menu (<i class="fa-solid fa-bars"></i>) in the top left</strong> to access the interactive sections, deep-dive notes, dynamic graphs, and the 150-question practice database.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Energetics Summary -->
+                    <div class="border border-slate-100 bg-slate-50 p-6 rounded-xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-fire-flame-curved text-orange-500 mr-3 w-6 text-center"></i> 5.1 Chemical Energetics
+                        </h3>
+                        <p class="text-slate-600 mb-4">Explores the transfer of thermal energy. Covers Endothermic and Exothermic reactions, Activation Energy (E<sub>a</sub>), and the energy mechanics of bond breaking vs. bond formation.</p>
+                        <ul class="text-sm text-slate-500 space-y-1 ml-9 list-disc">
+                            <li>Energy Profile Diagrams</li>
+                            <li>Bond Energy Calculations</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rate Summary -->
+                    <div class="border border-slate-100 bg-slate-50 p-6 rounded-xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-stopwatch text-brand-500 mr-3 w-6 text-center"></i> 6.2 Rate of Reaction
+                        </h3>
+                        <p class="text-slate-600 mb-4">Analyzes the speed of chemical reactions using Collision Theory. Understand how changing conditions affects the frequency of successful collisions.</p>
+                        <ul class="text-sm text-slate-500 space-y-1 ml-9 list-disc">
+                            <li>Concentration, Pressure, Surface Area</li>
+                            <li>Temperature and Catalysts</li>
+                        </ul>
+                    </div>
+
+                    <!-- Equilibrium Summary -->
+                    <div class="border border-slate-100 bg-slate-50 p-6 rounded-xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-scale-balanced text-emerald-500 mr-3 w-6 text-center"></i> 6.3 Equilibrium Basics
+                        </h3>
+                        <p class="text-slate-600 mb-4">Introduces reversible reactions and closed systems. Learn how the rate of the forward reaction equals the reverse reaction, keeping concentrations constant.</p>
+                        <ul class="text-sm text-slate-500 space-y-1 ml-9 list-disc">
+                            <li>Hydrated & Anhydrous Salts</li>
+                            <li>Dynamic Equilibrium defined</li>
+                        </ul>
+                    </div>
+
+                    <!-- Le Chatelier & Industrial -->
+                    <div class="border border-slate-100 bg-slate-50 p-6 rounded-xl shadow-sm">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center">
+                            <i class="fa-solid fa-industry text-purple-500 mr-3 w-6 text-center"></i> Industrial Applications
+                        </h3>
+                        <p class="text-slate-600 mb-4">Applies Le Chatelier's Principle to predict equilibrium shifts. Details the exact compromise conditions used in global manufacturing.</p>
+                        <ul class="text-sm text-slate-500 space-y-1 ml-9 list-disc">
+                            <li>Haber Process (Ammonia)</li>
+                            <li>Contact Process (Sulfuric Acid)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center pt-8 border-t border-slate-200">
+                    <p class="text-slate-700 font-extrabold text-2xl tracking-widest flex items-center justify-center uppercase">
+                        <i class="fa-solid fa-crown text-yellow-500 mr-4 text-3xl drop-shadow-md"></i>
+                        Made by K210209♤ studios
+                    </p>
+                    <p class="text-sm text-slate-400 mt-2 font-medium tracking-wide">Premium Interactive Chemistry Education Tool</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION: CHEMICAL ENERGETICS
+             ========================================== -->
+        <section id="energetics" class="content-section hidden">
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-md border border-slate-200 mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-6 border-b pb-4"><i class="fa-solid fa-fire-flame-curved text-orange-500 mr-3"></i>5.1 Exothermic and Endothermic Reactions</h2>
+                
+                <h3 class="text-xl font-bold text-slate-800 mb-4">Definitions & Fundamentals</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded-r">
+                        <h4 class="font-bold text-red-800 mb-1 text-lg">Exothermic Reaction</h4>
+                        <p class="text-sm text-red-900 leading-relaxed">A reaction that transfers thermal energy <strong>to the surroundings</strong>. The temperature of the surroundings increases. The enthalpy change (&Delta;H) is <strong>negative</strong>.</p>
+                        <p class="text-xs mt-3 font-semibold text-red-700 bg-red-100 inline-block px-2 py-1 rounded">Examples: Combustion, Neutralisation, Respiration.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded-r">
+                        <h4 class="font-bold text-blue-800 mb-1 text-lg">Endothermic Reaction</h4>
+                        <p class="text-sm text-blue-900 leading-relaxed">A reaction that takes in thermal energy <strong>from the surroundings</strong>. The temperature of the surroundings decreases. The enthalpy change (&Delta;H) is <strong>positive</strong>.</p>
+                        <p class="text-xs mt-3 font-semibold text-blue-700 bg-blue-100 inline-block px-2 py-1 rounded">Examples: Thermal Decomposition, Photosynthesis.</p>
+                    </div>
+                </div>
+
+                <div class="mb-8 border-l-4 border-slate-500 bg-slate-50 p-4 rounded-r shadow-inner">
+                    <p class="font-bold mb-1 text-slate-800 uppercase text-xs tracking-wider">Exact Syllabus Wording (5.1.6):</p>
+                    <p class="italic text-slate-700">"State that bond breaking is an endothermic process and bond making is an exothermic process and explain the enthalpy change of a reaction in terms of bond breaking and bond making."</p>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-12 border-t pt-8">Bond Dynamics: Breaking vs. Making</h3>
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-8 text-slate-700 leading-relaxed shadow-inner">
+                    <p class="mb-4 text-base">Chemical reactions involve two simultaneous energy steps:</p>
+                    <ul class="list-none space-y-6">
+                        <li class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4 shadow-sm"><i class="fa-solid fa-link-slash text-blue-600 text-xl"></i></div>
+                            <div>
+                                <strong class="text-blue-800 text-lg">Step 1: Bond Breaking (Endothermic)</strong><br>
+                                <span class="text-sm">Energy MUST be supplied to break the strong electrostatic forces holding reactant molecules together. It always requires an input of energy (+ve).</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-100 p-3 rounded-full mr-4 shadow-sm"><i class="fa-solid fa-link text-red-600 text-xl"></i></div>
+                            <div>
+                                <strong class="text-red-800 text-lg">Step 2: Bond Making (Exothermic)</strong><br>
+                                <span class="text-sm">Energy is ALWAYS released when new bonds are formed to create the products (-ve).</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-white border border-slate-300 rounded-lg text-center font-bold text-slate-800 text-lg shadow-sm">
+                        Overall &Delta;H = (Energy taken in to break bonds) - (Energy released making bonds)
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-12 border-t pt-8">Reaction Pathway Diagrams (Energy Profiles)</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Exothermic Graph -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                        <h4 class="font-bold text-red-600 mb-2 text-lg">Exothermic Profile</h4>
+                        <svg viewBox="0 0 400 300" class="w-full h-auto bg-slate-50 rounded border border-slate-200">
+                            <!-- Axes -->
+                            <line x1="40" y1="20" x2="40" y2="280" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="40" y1="280" x2="380" y2="280" stroke="#94a3b8" stroke-width="2" />
+                            <text x="10" y="150" transform="rotate(-90 15 150)" font-size="12" font-family="sans-serif" fill="#64748b" font-weight="bold">Energy</text>
+                            <text x="150" y="295" font-size="12" font-family="sans-serif" fill="#64748b" font-weight="bold">Progress of Reaction</text>
+                            
+                            <!-- Curve -->
+                            <path d="M 40 100 L 140 100 C 160 100, 180 20, 200 20 C 220 20, 250 240, 280 240 L 360 240" fill="none" stroke="#ef4444" stroke-width="4" />
+                            
+                            <!-- Labels & Lines -->
+                            <line x1="140" y1="100" x2="280" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4" />
+                            <text x="50" y="90" font-size="14" font-weight="bold" fill="#334155">Reactants</text>
+                            <text x="285" y="230" font-size="14" font-weight="bold" fill="#334155">Products</text>
+                            
+                            <!-- Activation Energy -->
+                            <line x1="200" y1="100" x2="200" y2="20" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-up-amber)" marker-start="url(#arrow-down-amber)" />
+                            <text x="210" y="65" font-size="14" font-weight="bold" fill="#d97706">Ea</text>
+                            
+                            <!-- Enthalpy Change -->
+                            <line x1="260" y1="100" x2="260" y2="240" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-down-red)" marker-start="url(#arrow-up-red)" />
+                            <text x="270" y="175" font-size="14" font-weight="bold" fill="#dc2626">&Delta;H (-ve)</text>
+                        </svg>
+                    </div>
+                    
+                    <!-- Endothermic Graph -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                        <h4 class="font-bold text-blue-600 mb-2 text-lg">Endothermic Profile</h4>
+                        <svg viewBox="0 0 400 300" class="w-full h-auto bg-slate-50 rounded border border-slate-200">
+                            <!-- Axes -->
+                            <line x1="40" y1="20" x2="40" y2="280" stroke="#94a3b8" stroke-width="2" />
+                            <line x1="40" y1="280" x2="380" y2="280" stroke="#94a3b8" stroke-width="2" />
+                            <text x="10" y="150" transform="rotate(-90 15 150)" font-size="12" font-family="sans-serif" fill="#64748b" font-weight="bold">Energy</text>
+                            <text x="150" y="295" font-size="12" font-family="sans-serif" fill="#64748b" font-weight="bold">Progress of Reaction</text>
+                            
+                            <!-- Curve -->
+                            <path d="M 40 240 L 140 240 C 160 240, 180 40, 200 40 C 220 40, 250 120, 280 120 L 360 120" fill="none" stroke="#3b82f6" stroke-width="4" />
+                            
+                            <!-- Labels & Lines -->
+                            <line x1="140" y1="240" x2="280" y2="240" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4" />
+                            <text x="50" y="260" font-size="14" font-weight="bold" fill="#334155">Reactants</text>
+                            <text x="285" y="110" font-size="14" font-weight="bold" fill="#334155">Products</text>
+                            
+                            <!-- Activation Energy -->
+                            <line x1="200" y1="240" x2="200" y2="40" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-up-amber)" marker-start="url(#arrow-down-amber)" />
+                            <text x="175" y="150" font-size="14" font-weight="bold" fill="#d97706">Ea</text>
+                            
+                            <!-- Enthalpy Change -->
+                            <line x1="260" y1="240" x2="260" y2="120" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-up-blue)" marker-start="url(#arrow-down-blue)" />
+                            <text x="270" y="185" font-size="14" font-weight="bold" fill="#2563eb">&Delta;H (+ve)</text>
+                        </svg>
+                    </div>
+                </div>
+                
+                <svg width="0" height="0">
+                    <defs>
+                        <marker id="arrow-up-amber" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 10 L 5 0 L 10 10 z" fill="#f59e0b" />
+                        </marker>
+                        <marker id="arrow-down-amber" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 5 10 L 10 0 z" fill="#f59e0b" />
+                        </marker>
+                        <marker id="arrow-up-red" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 10 L 5 0 L 10 10 z" fill="#ef4444" />
+                        </marker>
+                        <marker id="arrow-down-red" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 5 10 L 10 0 z" fill="#ef4444" />
+                        </marker>
+                        <marker id="arrow-up-blue" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 10 L 5 0 L 10 10 z" fill="#3b82f6" />
+                        </marker>
+                        <marker id="arrow-down-blue" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 5 10 L 10 0 z" fill="#3b82f6" />
+                        </marker>
+                    </defs>
+                </svg>
+
+                <!-- Q&A Module -->
+                <div class="mt-10 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-graduation-cap text-brand-500 mr-2"></i>Practice Questions (30)</h3>
+                    <div class="flex space-x-2 mb-4 border-b border-slate-300">
+                        <button class="px-4 py-2 bg-white border border-b-0 border-slate-300 rounded-t-lg font-bold text-brand-600 tab-btn" onclick="renderQA('energetics', 'easy', this)">Easy (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('energetics', 'medium', this)">Medium (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('energetics', 'hard', this)">Hard (10)</button>
+                    </div>
+                    <div id="qa-container-energetics" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION: RATE OF REACTION
+             ========================================== -->
+        <section id="rate-intro" class="content-section hidden">
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-md border border-slate-200 mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-6 border-b pb-4"><i class="fa-solid fa-stopwatch text-brand-500 mr-3"></i>6.2 Rate of Reaction</h2>
+                
+                <h3 class="text-xl font-bold text-slate-800 mb-4">Collision Theory</h3>
+                <p class="text-slate-600 mb-4">For a reaction to occur, particles must collide. However, not all collisions are successful. A successful collision requires:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-start">
+                        <i class="fa-solid fa-bolt text-yellow-500 text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-blue-900">Activation Energy (E<sub>a</sub>)</h4>
+                            <p class="text-sm text-blue-800 mt-1">Particles must collide with kinetic energy greater than or equal to E<sub>a</sub> to break initial bonds.</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-start">
+                        <i class="fa-solid fa-bullseye text-red-500 text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h4 class="font-bold text-blue-900">Correct Orientation</h4>
+                            <p class="text-sm text-blue-800 mt-1">The reactive parts of the molecules must come into contact during the collision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-t pt-8">Interactive Kinetics Simulator</h3>
+                <p class="text-sm text-slate-500 mb-6">Experiment with the factors below to see how they affect the rate of gas production over time. The steeper the initial gradient, the faster the reaction.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Controls -->
+                    <div class="lg:col-span-1 space-y-6 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span><i class="fa-solid fa-temperature-half text-red-500 mr-2"></i>Temperature</span>
+                                <span id="temp-val" class="text-brand-600">20&deg;C</span>
+                            </label>
+                            <input type="range" id="temp-slider" min="10" max="60" value="20" class="w-full accent-brand-500" oninput="updateChart()">
+                            <p class="text-xs text-slate-500 mt-1">Increases kinetic energy AND frequency of collisions.</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span><i class="fa-solid fa-flask text-blue-500 mr-2"></i>Concentration</span>
+                                <span id="conc-val" class="text-brand-600">1.0 mol/dm<sup>3</sup></span>
+                            </label>
+                            <input type="range" id="conc-slider" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full accent-brand-500" oninput="updateChart()">
+                            <p class="text-xs text-slate-500 mt-1">Increases number of particles per unit volume.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1 flex justify-between">
+                                <span><i class="fa-solid fa-cubes text-slate-500 mr-2"></i>Surface Area (Solid)</span>
+                                <span id="sa-val" class="text-brand-600">Chunks</span>
+                            </label>
+                            <input type="range" id="sa-slider" min="1" max="3" step="1" value="1" class="w-full accent-brand-500" oninput="updateChart()">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 px-1">
+                                <span>Chunks</span><span>Chips</span><span>Powder</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 border border-yellow-200 rounded-lg shadow-sm">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="catalyst-check" class="form-checkbox h-5 w-5 text-brand-600 rounded focus:ring-brand-500" onchange="updateChart()">
+                                <span class="text-sm font-bold text-slate-700"><i class="fa-solid fa-magic text-yellow-500 mr-2"></i>Add Catalyst</span>
+                            </label>
+                            <p class="text-xs text-slate-500 mt-2">Provides an alternative pathway with a lower E<sub>a</sub>.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Graph -->
+                    <div class="lg:col-span-2 bg-white p-4 rounded-xl border border-slate-200 shadow-inner flex flex-col justify-center">
+                        <div class="relative w-full h-[300px] md:h-[350px]">
+                            <canvas id="rateChart"></canvas>
+                        </div>
+                        <div class="mt-4 p-3 bg-blue-50 rounded text-sm border border-blue-100">
+                            <p class="text-blue-800 font-medium" id="insight-text">Adjust sliders to see the initial gradient change.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Module -->
+                <div class="mt-10 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-graduation-cap text-brand-500 mr-2"></i>Practice Questions (30)</h3>
+                    <div class="flex space-x-2 mb-4 border-b border-slate-300">
+                        <button class="px-4 py-2 bg-white border border-b-0 border-slate-300 rounded-t-lg font-bold text-brand-600 tab-btn" onclick="renderQA('rate', 'easy', this)">Easy (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('rate', 'medium', this)">Medium (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('rate', 'hard', this)">Hard (10)</button>
+                    </div>
+                    <div id="qa-container-rate" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION: EQUILIBRIUM
+             ========================================== -->
+        <section id="equilibrium" class="content-section hidden">
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-md border border-slate-200 mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-6 border-b pb-4"><i class="fa-solid fa-scale-balanced text-emerald-500 mr-3"></i>6.3 Equilibrium</h2>
+                
+                <h3 class="text-xl font-bold text-slate-800 mb-4">Reversible Reactions</h3>
+                <p class="text-slate-600 mb-4">Some chemical reactions are reversible, denoted by the symbol <strong class="text-xl mx-1 text-emerald-600">&rightleftharpoons;</strong>. This means products can react to reform the original reactants.</p>
+                
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h4 class="font-bold text-slate-700 mb-3 border-b pb-2">Classic Examples (Hydrated Salts)</h4>
+                    <ul class="space-y-4">
+                        <li class="bg-white p-4 rounded shadow-sm border-l-4 border-blue-500">
+                            <strong class="text-blue-700">Copper(II) Sulfate</strong><br>
+                            <span class="text-sm font-mono mt-1 block">CuSO<sub>4</sub> &bull; 5H<sub>2</sub>O (blue) &rightleftharpoons; CuSO<sub>4</sub> (white) + 5H<sub>2</sub>O</span>
+                            <span class="text-xs text-slate-500 mt-2 block">Heating drives off water (forward = endothermic). Adding water reverses it (exothermic).</span>
+                        </li>
+                        <li class="bg-white p-4 rounded shadow-sm border-l-4 border-pink-500">
+                            <strong class="text-pink-700">Cobalt(II) Chloride</strong><br>
+                            <span class="text-sm font-mono mt-1 block">CoCl<sub>2</sub> &bull; 6H<sub>2</sub>O (pink) &rightleftharpoons; CoCl<sub>2</sub> (blue) + 6H<sub>2</sub>O</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8 border-t pt-8">Dynamic Equilibrium</h3>
+                <div class="mb-8 border-l-4 border-slate-500 bg-slate-50 p-4 rounded-r shadow-inner">
+                    <p class="font-bold mb-1 text-slate-800 uppercase text-xs tracking-wider">Exact Syllabus Definition:</p>
+                    <p class="italic text-slate-700">A reversible reaction in a closed system is at equilibrium when:<br>
+                    (a) the rate of the forward reaction is equal to the rate of the reverse reaction<br>
+                    (b) the concentrations of reactants and products are no longer changing.</p>
+                </div>
+
+                <!-- Q&A Module -->
+                <div class="mt-10 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-graduation-cap text-brand-500 mr-2"></i>Practice Questions (30)</h3>
+                    <div class="flex space-x-2 mb-4 border-b border-slate-300">
+                        <button class="px-4 py-2 bg-white border border-b-0 border-slate-300 rounded-t-lg font-bold text-brand-600 tab-btn" onclick="renderQA('eq', 'easy', this)">Easy (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('eq', 'medium', this)">Medium (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('eq', 'hard', this)">Hard (10)</button>
+                    </div>
+                    <div id="qa-container-eq" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION: LE CHATELIER
+             ========================================== -->
+        <section id="lechatelier" class="content-section hidden">
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-md border border-slate-200 mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-6 border-b pb-4"><i class="fa-solid fa-arrows-left-right text-purple-500 mr-3"></i>Le Chatelier's Principle</h2>
+                
+                <div class="bg-purple-50 border-l-4 border-purple-500 p-6 mb-8 rounded-r-xl">
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">The Principle Defined</h3>
+                    <p class="text-purple-800 font-medium italic">"If a change is made to the conditions of a system at dynamic equilibrium, the position of equilibrium moves to oppose that change."</p>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 mt-8">How it Works: Forward & Backward Dynamics</h3>
+                <p class="text-slate-600 mb-6">When you apply a change, you temporarily break the equilibrium (Rates are no longer equal). The system reacts by favouring one direction over the other until a <strong>new</strong> equilibrium is established where rates are equal again.</p>
+                
+                <div class="space-y-6">
+                    <!-- Temperature -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-100 p-4 border-b border-slate-200 flex items-center">
+                            <i class="fa-solid fa-temperature-arrow-up text-red-500 text-xl mr-3 w-6 text-center"></i>
+                            <h4 class="font-bold text-slate-800">1. Changing Temperature</h4>
+                        </div>
+                        <div class="p-5 bg-white grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <strong class="text-red-600 block mb-1">Increase Temperature:</strong>
+                                <p class="text-slate-600">The system opposes by absorbing excess heat. It favours the <strong>Endothermic</strong> direction.</p>
+                            </div>
+                            <div>
+                                <strong class="text-blue-600 block mb-1">Decrease Temperature:</strong>
+                                <p class="text-slate-600">The system opposes by generating heat. It favours the <strong>Exothermic</strong> direction.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pressure -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-100 p-4 border-b border-slate-200 flex items-center">
+                            <i class="fa-solid fa-compress text-brand-500 text-xl mr-3 w-6 text-center"></i>
+                            <h4 class="font-bold text-slate-800">2. Changing Pressure (Gases Only)</h4>
+                        </div>
+                        <div class="p-5 bg-white grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <strong class="text-brand-600 block mb-1">Increase Pressure:</strong>
+                                <p class="text-slate-600">System opposes by reducing pressure. It shifts towards the side with <strong>FEWER moles of gas</strong>.</p>
+                            </div>
+                            <div>
+                                <strong class="text-slate-700 block mb-1">Decrease Pressure:</strong>
+                                <p class="text-slate-600">System opposes by increasing pressure. It shifts towards the side with <strong>MORE moles of gas</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concentration -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-100 p-4 border-b border-slate-200 flex items-center">
+                            <i class="fa-solid fa-flask text-emerald-500 text-xl mr-3 w-6 text-center"></i>
+                            <h4 class="font-bold text-slate-800">3. Changing Concentration</h4>
+                        </div>
+                        <div class="p-5 bg-white text-sm">
+                            <p class="text-slate-600 mb-2"><strong>Add Reactant:</strong> System shifts right (forward) to consume it.</p>
+                            <p class="text-slate-600"><strong>Remove Product:</strong> System shifts right (forward) to replace it. <em>(Common industry trick to maximize yield)</em>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Catalyst -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-100 p-4 border-b border-slate-200 flex items-center">
+                            <i class="fa-solid fa-bolt text-yellow-500 text-xl mr-3 w-6 text-center"></i>
+                            <h4 class="font-bold text-slate-800">4. Adding a Catalyst</h4>
+                        </div>
+                        <div class="p-5 bg-white text-sm">
+                            <p class="text-slate-700 font-bold mb-1 border-l-4 border-yellow-500 pl-3">NO EFFECT on Position of Equilibrium.</p>
+                            <p class="text-slate-600">A catalyst speeds up both the forward AND backward reactions equally. It only allows the system to reach equilibrium <strong>faster</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Module -->
+                <div class="mt-10 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-graduation-cap text-brand-500 mr-2"></i>Practice Questions (30)</h3>
+                    <div class="flex space-x-2 mb-4 border-b border-slate-300">
+                        <button class="px-4 py-2 bg-white border border-b-0 border-slate-300 rounded-t-lg font-bold text-brand-600 tab-btn" onclick="renderQA('lcp', 'easy', this)">Easy (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('lcp', 'medium', this)">Medium (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('lcp', 'hard', this)">Hard (10)</button>
+                    </div>
+                    <div id="qa-container-lcp" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION: INDUSTRIAL PROCESSES
+             ========================================== -->
+        <section id="industrial" class="content-section hidden">
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-md border border-slate-200 mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-800 mb-6 border-b pb-4"><i class="fa-solid fa-industry text-yellow-500 mr-3"></i>Industrial Processes</h2>
+                
+                <p class="text-slate-600 mb-8 leading-relaxed">In industry, time is money. We must balance thermodynamics (getting a high yield via Le Chatelier) with kinetics (getting the product quickly) and economics (cost of high pressure/heat and safety). These are called <strong>Compromise Conditions</strong>.</p>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-10">
+                    
+                    <!-- Haber Process -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="bg-blue-600 p-4 text-white">
+                            <h3 class="text-xl font-bold">The Haber Process</h3>
+                            <p class="text-blue-100 text-sm mt-1">Industrial production of Ammonia (NH<sub>3</sub>)</p>
+                        </div>
+                        <div class="p-6 bg-white">
+                            <div class="mb-4 bg-slate-50 p-3 rounded text-center border border-slate-200 font-mono font-bold text-slate-800">
+                                N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rightleftharpoons; 2NH<sub>3</sub>(g) &nbsp; <span class="text-red-500 font-sans text-sm">&Delta;H = -ve</span>
+                            </div>
+                            <ul class="space-y-4 text-sm">
+                                <li>
+                                    <strong class="text-slate-800">Sources:</strong><br>
+                                    N<sub>2</sub> from air. H<sub>2</sub> from reacting methane with steam.
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Pressure: 20,000 kPa (200 atm)</strong><br>
+                                    <span class="text-slate-600">High pressure favours the right (4 moles &rarr; 2 moles) for higher yield, and increases rate. Compromise: Too high is dangerously explosive and expensive to pipe.</span>
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Temperature: 450&deg;C</strong><br>
+                                    <span class="text-slate-600">Low temp favours right (exothermic) for high yield, but reaction would be too slow. 450&deg;C is the compromise for a decent yield at a fast rate.</span>
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Catalyst: Iron</strong><br>
+                                    <span class="text-slate-600">Speeds up reaction, allowing the lower 450&deg;C temp to be viable.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contact Process -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="bg-orange-600 p-4 text-white">
+                            <h3 class="text-xl font-bold">The Contact Process</h3>
+                            <p class="text-orange-100 text-sm mt-1">Conversion of SO<sub>2</sub> to SO<sub>3</sub> (for Sulfuric Acid)</p>
+                        </div>
+                        <div class="p-6 bg-white">
+                            <div class="mb-4 bg-slate-50 p-3 rounded text-center border border-slate-200 font-mono font-bold text-slate-800">
+                                2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rightleftharpoons; 2SO<sub>3</sub>(g) &nbsp; <span class="text-red-500 font-sans text-sm">&Delta;H = -ve</span>
+                            </div>
+                            <ul class="space-y-4 text-sm">
+                                <li>
+                                    <strong class="text-slate-800">Sources:</strong><br>
+                                    SO<sub>2</sub> from burning sulfur or roasting sulfide ores. O<sub>2</sub> from air.
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Pressure: 200 kPa (2 atm)</strong><br>
+                                    <span class="text-slate-600">3 moles &rarr; 2 moles. High pressure increases yield, but yield is already ~99% at 2 atm. Not worth the extreme cost of high pressure tanks.</span>
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Temperature: 450&deg;C</strong><br>
+                                    <span class="text-slate-600">Forward is exothermic. Compromise temp ensures reaction is fast enough without killing the yield.</span>
+                                </li>
+                                <li>
+                                    <strong class="text-slate-800">Catalyst: Vanadium(V) oxide (V<sub>2</sub>O<sub>5</sub>)</strong><br>
+                                    <span class="text-slate-600">Required to make the rate acceptable at 450&deg;C.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Module -->
+                <div class="mt-10 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fa-solid fa-graduation-cap text-brand-500 mr-2"></i>Practice Questions (30)</h3>
+                    <div class="flex space-x-2 mb-4 border-b border-slate-300">
+                        <button class="px-4 py-2 bg-white border border-b-0 border-slate-300 rounded-t-lg font-bold text-brand-600 tab-btn" onclick="renderQA('ind', 'easy', this)">Easy (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('ind', 'medium', this)">Medium (10)</button>
+                        <button class="px-4 py-2 bg-slate-200 border border-b-0 border-slate-300 rounded-t-lg font-semibold text-slate-600 tab-btn" onclick="renderQA('ind', 'hard', this)">Hard (10)</button>
+                    </div>
+                    <div id="qa-container-ind" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts & Database -->
+    <script>
+        // Massive QA Database (150 Questions: 5 Sections x 3 Difficulties x 10 Questions)
+        const db = {
+            energetics: {
+                easy: [
+                    {q:"Define an exothermic reaction.", f:"&Delta;H = -ve", l:"Transfers thermal energy to the surroundings.", a:"Reaction where temperature of surroundings increases."},
+                    {q:"Define an endothermic reaction.", f:"&Delta;H = +ve", l:"Takes in thermal energy from the surroundings.", a:"Reaction where temperature of surroundings decreases."},
+                    {q:"Is bond breaking exothermic or endothermic?", f:"Energy Input Required", l:"Strong electrostatic forces must be overcome.", a:"Endothermic."},
+                    {q:"Is bond making exothermic or endothermic?", f:"Energy Released", l:"Forming new bonds releases stored potential energy.", a:"Exothermic."},
+                    {q:"What does E<sub>a</sub> stand for?", f:"E<sub>a</sub>", l:"The minimum energy required for particles to react upon collision.", a:"Activation Energy."},
+                    {q:"Give a common example of an exothermic reaction.", f:"Fuel + O<sub>2</sub> &rarr; CO<sub>2</sub> + H<sub>2</sub>O", l:"Burning releases massive amounts of heat.", a:"Combustion (or Neutralisation)."},
+                    {q:"Give a common example of an endothermic reaction.", f:"CaCO<sub>3</sub> &rarr; CaO + CO<sub>2</sub>", l:"Requires continuous heating to proceed.", a:"Thermal Decomposition (or Photosynthesis)."},
+                    {q:"On an energy profile, if products are lower than reactants, what is the reaction?", f:"H<sub>products</sub> &lt; H<sub>reactants</sub>", l:"Energy was lost to the surroundings.", a:"Exothermic."},
+                    {q:"What does &Delta;H represent?", f:"&Delta;H", l:"The difference in energy between products and reactants.", a:"Enthalpy change of the reaction."},
+                    {q:"If a thermometer shows a temperature drop from 25&deg;C to 18&deg;C, what type of reaction is it?", f:"&Delta;T = -7&deg;C", l:"Heat was absorbed from the immediate surroundings (the liquid).", a:"Endothermic."}
+                ],
+                medium: [
+                    {q:"Why is overall &Delta;H negative for an exothermic reaction?", f:"&Delta;H = Bonds Broken - Bonds Made", l:"More energy is released making bonds than was required to break them.", a:"Energy released > Energy absorbed."},
+                    {q:"How does a catalyst affect the energy profile diagram?", f:"E<sub>a(cat)</sub> &lt; E<sub>a</sub>", l:"Provides an alternative pathway with a lower peak.", a:"Lowers the activation energy curve."},
+                    {q:"Does a catalyst change the overall &Delta;H of a reaction?", f:"&Delta;H remains constant", l:"The energy states of reactants and products are fixed.", a:"No, it only affects the activation energy."},
+                    {q:"If bond breaking takes 500 kJ and bond making releases 700 kJ, what is the overall &Delta;H?", f:"500 - 700 = -200", l:"Net release of 200 kJ.", a:"-200 kJ/mol (Exothermic)."},
+                    {q:"If bond breaking takes 800 kJ and bond making releases 600 kJ, what is the overall &Delta;H?", f:"800 - 600 = +200", l:"Net absorption of 200 kJ.", a:"+200 kJ/mol (Endothermic)."},
+                    {q:"Why do endothermic reactions often stop if you remove the heat source?", f:"Continuous E<sub>a</sub> required", l:"They cannot self-sustain because they don't produce their own heat.", a:"They require a constant input of thermal energy to proceed."},
+                    {q:"On an exothermic profile, where is the activation energy measured from?", f:"Reactants to Peak", l:"It's the energy barrier required to start.", a:"From the Reactants energy line up to the peak of the curve."},
+                    {q:"Is dissolving ammonium nitrate in water exo or endo? (The beaker feels cold)", f:"Heat transferred to system", l:"Cold beaker means heat left the glass into the chemicals.", a:"Endothermic."},
+                    {q:"In terms of bonds, why is respiration exothermic?", f:"O=O and C-H vs C=O and O-H", l:"Forming the very strong C=O and O-H bonds releases vast energy.", a:"Energy released making bonds in CO2 and H2O is greater than breaking bonds in glucose and oxygen."},
+                    {q:"What is the unit usually used for enthalpy change?", f:"kJ / mol", l:"Kilojoules per mole of substance.", a:"kJ/mol"}
+                ],
+                hard: [
+                    {q:"If the forward reaction is exothermic, what can be said about the activation energy of the reverse reaction?", f:"E<sub>a(reverse)</sub> = E<sub>a(forward)</sub> + |&Delta;H|", l:"To go backward, you must climb up the &Delta;H gap PLUS the original Ea.", a:"It is significantly larger than the forward activation energy."},
+                    {q:"Explain why neutralisation between a strong acid and strong base always has a similar &Delta;H (-57 kJ/mol).", f:"H<sup>+</sup><sub>(aq)</sub> + OH<sup>-</sup><sub>(aq)</sub> &rarr; H<sub>2</sub>O<sub>(l)</sub>", l:"The actual chemical reaction happening is identical regardless of the spectator ions.", a:"It is always the exact same bond making process forming water molecules."},
+                    {q:"A gas mixture is sparked, causing a massive explosion. Why doesn't it react before the spark?", f:"Ambient Temp &lt; E<sub>a</sub>", l:"The molecules collide, but not with enough energy to break initial bonds.", a:"The spark provides the necessary activation energy to overcome the initial barrier."},
+                    {q:"Reaction A has &Delta;H = -50kJ, Reaction B has &Delta;H = -500kJ. Does Reaction B happen faster?", f:"Rate &ne; Thermodynamics", l:"&Delta;H dictates how much energy is released, not the speed. Speed depends on E<sub>a</sub>.", a:"Not necessarily; rate depends on activation energy, not overall enthalpy change."},
+                    {q:"Calculate the bond energy of H-H given: H2 + Cl2 &rarr; 2HCl. &Delta;H = -184. Cl-Cl = 242. H-Cl = 431.", f:"[H-H + 242] - [2 * 431] = -184", l:"H-H + 242 - 862 = -184. Therefore H-H = 862 - 184 - 242 = 436.", a:"436 kJ/mol."},
+                    {q:"Why do some exothermic reactions (like burning magnesium) continue vigorously once started?", f:"Self-sustaining", l:"The heat released provides the activation energy for surrounding molecules.", a:"The energy released by bond formation exceeds the Ea needed for subsequent particles."},
+                    {q:"On an energy profile, draw and explain the effect of lowering the temperature.", f:"No change to profile", l:"Temperature affects kinetic energy of particles, not the fixed thermodynamic energy levels of the chemicals.", a:"The energy profile diagram remains completely unchanged."},
+                    {q:"Why is the thermal decomposition of limestone endothermic?", f:"CaCO<sub>3</sub> &rarr; CaO + CO<sub>2</sub>", l:"Massive energy is needed to break the strong ionic bonds in the lattice, more than is released forming products.", a:"Energy required to break ionic bonds is greater than energy released forming new ones."},
+                    {q:"Is boiling water endothermic or exothermic? Explain in terms of bonds.", f:"H<sub>2</sub>O<sub>(l)</sub> &rarr; H<sub>2</sub>O<sub>(g)</sub>", l:"Overcoming intermolecular forces requires energy. It is a physical change, but principles apply.", a:"Endothermic. Energy is required to break intermolecular hydrogen bonds between water molecules."},
+                    {q:"Why does a weak acid reacting with a strong base release slightly LESS heat than a strong acid with a strong base?", f:"Weak acid dissociation", l:"Some energy is 'used up' forcing the un-ionised weak acid molecules to dissociate before they can react.", a:"Energy is consumed to fully dissociate the weak acid, reducing the net heat released."}
+                ]
+            },
+            rate: {
+                easy: [
+                    {q:"Define Rate of Reaction.", f:"Rate = &Delta;Amount / Time", l:"Measure of how fast reactants are used up or products formed.", a:"Change in concentration/mass/volume per unit time."},
+                    {q:"Name the 4 conditions required for a successful collision.", f:"Collision Theory", l:"Must collide, correct orientation, enough energy.", a:"Collision, proper orientation, E &ge; Ea."},
+                    {q:"What is Activation Energy (Ea)?", f:"E &ge; E<sub>a</sub>", l:"The barrier to reaction.", a:"Minimum kinetic energy required for colliding particles to react."},
+                    {q:"How does temperature affect rate?", f:"Rate &propto; Temp", l:"Particles move faster and hit harder.", a:"Increases rate."},
+                    {q:"How does concentration affect rate?", f:"Rate &propto; Conc", l:"More particles in the same space.", a:"Increases rate."},
+                    {q:"How does surface area affect rate?", f:"Rate &propto; SA", l:"More exposed particles.", a:"Increases rate (smaller pieces = faster)."},
+                    {q:"What is a catalyst?", f:"Alternative pathway", l:"Lowers Ea, doesn't get used up.", a:"Substance that speeds up reaction without being chemically changed."},
+                    {q:"What piece of equipment measures gas volume?", f:"Gas Syringe", l:"Fills with gas pushing the plunger back.", a:"Gas syringe or inverted measuring cylinder."},
+                    {q:"What does a steep gradient on a volume-time graph mean?", f:"Gradient = Rate", l:"Y is changing rapidly with respect to X.", a:"A fast rate of reaction."},
+                    {q:"When a volume-time graph becomes horizontal, what does it mean?", f:"Gradient = 0", l:"No more gas is being produced.", a:"The reaction has stopped (limiting reactant used up)."}
+                ],
+                medium: [
+                    {q:"Explain in terms of particles why higher concentration increases rate.", f:"Particles / Volume", l:"More crowded = more frequent collisions.", a:"More particles per unit volume leads to a higher frequency of successful collisions."},
+                    {q:"Explain in terms of particles why smaller solid pieces react faster.", f:"Exposed Surface", l:"Only surface particles can react.", a:"Larger surface area exposes more particles to collision, increasing collision frequency."},
+                    {q:"Give TWO reasons why increasing temperature increases rate.", f:"KE &uarr; and Frequency &uarr;", l:"Faster movement means more hits, and harder hits.", a:"1) Particles collide more frequently. 2) A higher proportion of particles have E &ge; Ea."},
+                    {q:"How does a catalyst work?", f:"Lower E<sub>a</sub>", l:"It changes the route of the reaction.", a:"Provides an alternative reaction pathway with a lower activation energy."},
+                    {q:"If you double the mass of a solid limiting reactant, what happens to the total volume of gas produced?", f:"Moles &propto; Volume", l:"Twice the fuel = twice the exhaust.", a:"The total volume of gas produced will double."},
+                    {q:"If you double the concentration of an acid (in excess), what happens to the total volume of gas?", f:"Limiting reactant dictates yield", l:"The acid was already in excess; adding more doesn't create more limiting reactant.", a:"Total volume remains exactly the same."},
+                    {q:"Why is the rate of reaction fastest at the very beginning?", f:"Max Concentration", l:"As reaction proceeds, reactants get used up.", a:"Concentration of reactants is at its highest, so collision frequency is maximum."},
+                    {q:"How do you calculate rate from a curved graph at a specific time?", f:"Tangent", l:"Cannot just divide Y by X if curved.", a:"Draw a tangent to the curve at that time and calculate its gradient."},
+                    {q:"What effect does pressure have on reactions involving only solids and liquids?", f:"Incompressible", l:"Solids/liquids already have particles touching.", a:"Little to no effect, as they cannot be significantly compressed."},
+                    {q:"What is an enzyme?", f:"Biological Catalyst", l:"Proteins that speed up biological reactions.", a:"A biological catalyst."}
+                ],
+                hard: [
+                    {q:"Which factor has a dramatically larger effect on rate: a 10&deg;C temp increase or doubling concentration? Why?", f:"Maxwell-Boltzmann Distribution", l:"Temp shifts the energy curve, massively increasing particles over Ea threshold.", a:"Temperature. A small increase exponentially increases the number of particles with E &ge; Ea."},
+                    {q:"If 2g of magnesium powder reacts with excess acid, sketch how the graph differs from 2g of magnesium ribbon.", f:"SA(powder) &gt; SA(ribbon)", l:"Powder reacts faster but produces same total gas.", a:"Curve is initially much steeper, but levels off at the exact same final volume."},
+                    {q:"Why does a catalyst not increase the amount of product formed?", f:"Thermodynamics vs Kinetics", l:"It only affects speed, not the mole ratio.", a:"It does not change the stoichiometric ratio or moles of limiting reactant."},
+                    {q:"A student investigates rate by measuring mass loss on a balance. Why must a cotton wool plug be used in the flask?", f:"Gas escape vs Acid spray", l:"We only want gas to leave.", a:"Allows gas to escape (for mass loss) but prevents liquid acid from spraying out."},
+                    {q:"If a reaction produces Hydrogen gas, why is the 'mass loss' method highly inaccurate?", f:"Molar Mass H<sub>2</sub> = 2", l:"The mass is too small to read accurately.", a:"Hydrogen gas is incredibly light; the mass change will be too small for standard balances to detect accurately."},
+                    {q:"In the reaction between Sodium Thiosulfate and HCl, how is rate measured?", f:"Disappearing Cross", l:"Precipitate forms and blocks light.", a:"Time taken for a printed cross beneath the flask to disappear due to sulfur precipitate formation."},
+                    {q:"What does a Maxwell-Boltzmann distribution curve show, and how does a catalyst alter it?", f:"Energy Distribution", l:"X axis is energy, Y is number of particles.", a:"It shows the spread of kinetic energies. A catalyst moves the Ea line to the left, putting more particles in the reacting zone."},
+                    {q:"Explain why increasing pressure increases the rate of gas reactions.", f:"P &propto; 1/V", l:"Same moles in a smaller space.", a:"Compresses gas into a smaller volume, increasing concentration (particles per unit volume), leading to more frequent collisions."},
+                    {q:"Why do some industrial reactions use incredibly high pressures to increase rate, despite the explosion risk?", f:"Kinetics + Equilibrium", l:"Pressure boosts both speed and sometimes yield.", a:"It massively increases the collision frequency, making slow reactions economically viable."},
+                    {q:"If reaction A takes 20s and B takes 40s, how much faster is A?", f:"Rate &propto; 1/t", l:"Half the time = twice the speed.", a:"Reaction A is twice as fast (Rate A = 1/20, Rate B = 1/40)." }
+                ]
+            },
+            eq: {
+                easy: [
+                    {q:"What symbol is used to show a reversible reaction?", f:"&rightleftharpoons;", l:"Double half-arrows.", a:"&rightleftharpoons;"},
+                    {q:"Define a closed system.", f:"No exchange of matter", l:"Nothing gets in or out.", a:"A system where no reactants or products can escape or enter."},
+                    {q:"What is dynamic equilibrium?", f:"Forward Rate = Backward Rate", l:"It looks stopped, but both are happening.", a:"When the forward and backward reactions occur at the exact same rate."},
+                    {q:"At equilibrium, what happens to the concentrations of products and reactants?", f:"[Reactants] = Constant", l:"They don't have to be equal to each other, just unchanging.", a:"They remain constant."},
+                    {q:"What is the colour of hydrated copper(II) sulfate?", f:"CuSO<sub>4</sub> &bull; 5H<sub>2</sub>O", l:"Think of water.", a:"Blue."},
+                    {q:"What is the colour of anhydrous copper(II) sulfate?", f:"CuSO<sub>4</sub>", l:"Without water.", a:"White."},
+                    {q:"What is the formula for hydrated cobalt(II) chloride?", f:"CoCl<sub>2</sub> &bull; 6H<sub>2</sub>O", l:"Cobalt salt with 6 waters.", a:"CoCl<sub>2</sub> &bull; 6H<sub>2</sub>O"},
+                    {q:"What happens when you add water to anhydrous copper(II) sulfate?", f:"Exothermic hydration", l:"It reforms the hydrated salt.", a:"It turns from white to blue and releases heat."},
+                    {q:"Can equilibrium be reached in an open beaker if gas is produced?", f:"Gas escapes", l:"It's not a closed system.", a:"No, the gas will escape, preventing the backward reaction."},
+                    {q:"Does a catalyst change the position of equilibrium?", f:"Speeds up both equally", l:"It gets you there faster, but doesn't change the destination.", a:"No, it only helps reach equilibrium faster."}
+                ],
+                medium: [
+                    {q:"Why is equilibrium described as 'dynamic'?", f:"Microscopic movement", l:"It hasn't paused.", a:"Because the forward and backward reactions are still continuously occurring, just at equal rates."},
+                    {q:"If a system at equilibrium is blue, and shifting it right turns it pink, what does it mean if it goes purple?", f:"Mixture", l:"Both forms exist.", a:"It contains a mixture of both reactants and products; equilibrium is somewhere in the middle."},
+                    {q:"Heating hydrated CoCl2 turns it from pink to blue. Is the forward reaction exo or endo?", f:"Heat drives it forward", l:"Requires heat input to break bonds with water.", a:"Endothermic."},
+                    {q:"Write the reversible equation for heating ammonium chloride.", f:"NH<sub>4</sub>Cl &rightleftharpoons; NH<sub>3</sub> + HCl", l:"Breaks into ammonia and hydrogen chloride.", a:"NH<sub>4</sub>Cl(s) &rightleftharpoons; NH<sub>3</sub>(g) + HCl(g)"},
+                    {q:"In the NH4Cl thermal decomposition, white smoke forms at the top of the test tube. Why?", f:"Cooler area", l:"Gases rise, cool, and recombine.", a:"The hot gases (NH3, HCl) rise, cool down, and the backward reaction occurs to reform solid NH4Cl."},
+                    {q:"Does a catalyst increase the yield of product in a reversible reaction?", f:"Yield = Equilibrium Position", l:"Catalyst only affects rate.", a:"No. It does not change the position of equilibrium, so yield is unaffected."},
+                    {q:"Why must industrial processes like Haber use a closed system?", f:"Prevent loss", l:"Otherwise reactants just blow away.", a:"So no nitrogen, hydrogen, or ammonia escapes, allowing equilibrium to establish."},
+                    {q:"If [Reactant] = 2.0M and [Product] = 0.5M at equilibrium, what happens to these numbers over time if undisturbed?", f:"Constant", l:"Equilibrium means no net change.", a:"They stay exactly at 2.0M and 0.5M."},
+                    {q:"If forward rate is 10 mol/s at equilibrium, what is the backward rate?", f:"R<sub>f</sub> = R<sub>b</sub>", l:"Definition of dynamic equilibrium.", a:"10 mol/s."},
+                    {q:"What is 'water of crystallisation'?", f:"&bull; H<sub>2</sub>O", l:"Water molecules trapped in the lattice.", a:"Water molecules that are chemically bound within the crystal structure of a salt."}
+                ],
+                hard: [
+                    {q:"At t=0, only reactants are present. Describe the rates of forward and backward reactions at t=0.", f:"[Prod]=0", l:"Forward is fast, backward can't happen yet.", a:"Forward rate is at its maximum; backward rate is exactly zero."},
+                    {q:"Explain microscopically how a system reaches equilibrium starting from pure reactants.", f:"Rates converge", l:"Reactants drop (Rf drops), Products rise (Rb rises).", a:"As reactants are consumed, Rf decreases. As products form, Rb increases. Eventually Rf = Rb."},
+                    {q:"Is it possible for an equilibrium mixture to contain 99.9% products and 0.1% reactants?", f:"Equilibrium Position", l:"Equilibrium just means rates are equal, not amounts.", a:"Yes. Equilibrium concentrations do not have to be 50/50. This is an equilibrium positioned far to the right."},
+                    {q:"If you open the lid of a sealed soda bottle (CO2(aq) <=> CO2(g)), why does it eventually go flat?", f:"Open System", l:"Gas escapes, Le Chatelier tries to replace it.", a:"The system is no longer closed. CO2(g) escapes, driving the forward reaction continuously to the right until CO2(aq) is depleted."},
+                    {q:"In an esterification reaction (Acid + Alcohol <=> Ester + Water), why do we distill off the ester?", f:"Le Chatelier Product Removal", l:"Removes product to force reaction right.", a:"To prevent the reverse reaction. By removing a product, the system can never reach equilibrium, pushing yield to 100%."},
+                    {q:"How does the presence of a catalyst prove that Rf and Rb are affected equally?", f:"Position doesn't change", l:"If it affected one more, the position would shift.", a:"Because the equilibrium position doesn't shift, it mathematically must lower Ea in both directions by the exact same amount."},
+                    {q:"If a reversible reaction involves a color change from colourless to dark red, how can colorimetry determine when equilibrium is reached?", f:"Absorbance = Constant", l:"Concentration stops changing.", a:"When the absorbance reading of the red colour stops increasing and remains perfectly constant."},
+                    {q:"Why is the concept of a 'closed system' theoretical in some practical setups?", f:"Micro-leaks", l:"Nothing is perfectly sealed.", a:"Perfect seals are difficult; microscopic leaks mean true infinite equilibrium is rarely maintained perfectly forever."},
+                    {q:"A student says 'At equilibrium, reaction stops'. Correct them using molecular terms.", f:"Dynamic", l:"Macroscopically static, microscopically frantic.", a:"Incorrect. Reactions continue continuously (dynamic), but molecules react forward and backward at identical rates, causing zero net change."},
+                    {q:"Write the reversible hydration equation for Iodine dissolving in water (conceptual).", f:"I<sub>2</sub>(s) &rightleftharpoons; I<sub>2</sub>(aq)", l:"Physical changes are also reversible equilibria.", a:"I<sub>2</sub>(s) &rightleftharpoons; I<sub>2</sub>(aq)"}
+                ]
+            },
+            lcp: {
+                easy: [
+                    {q:"State Le Chatelier's Principle.", f:"Oppose the change", l:"Systems fight back.", a:"If a change is made to a system at equilibrium, the system shifts to oppose the change."},
+                    {q:"If you add more reactant, which way does equilibrium shift?", f:"Shift Right", l:"Tries to use it up.", a:"Shifts to the right (forward direction)."},
+                    {q:"If you remove a product, which way does it shift?", f:"Shift Right", l:"Tries to replace it.", a:"Shifts to the right (forward direction)."},
+                    {q:"If forward reaction is exothermic, what happens if you increase temperature?", f:"Oppose heat", l:"Tries to cool down by doing endo.", a:"Shifts left (favouring endothermic backward reaction)."},
+                    {q:"If forward reaction is endothermic, what happens if you increase temperature?", f:"Oppose heat", l:"Tries to absorb heat.", a:"Shifts right (favouring endothermic forward reaction)."},
+                    {q:"How does increasing pressure affect an equilibrium with gases?", f:"Shift to fewer moles", l:"Tries to lower pressure.", a:"Shifts to the side with fewer moles of gas."},
+                    {q:"What happens if you increase pressure on: H2(g) + Cl2(g) <=> 2HCl(g)?", f:"2 moles &rightleftharpoons; 2 moles", l:"Equal gas on both sides.", a:"No effect. Both sides have 2 moles of gas."},
+                    {q:"What effect does a catalyst have on the position of equilibrium?", f:"No shift", l:"It just speeds up reaching it.", a:"No effect on the position."},
+                    {q:"If equilibrium shifts to the right, what happens to the yield of products?", f:"More products", l:"Right side is products.", a:"The yield of products increases."},
+                    {q:"If equilibrium shifts left, what happens to the concentration of reactants?", f:"More reactants", l:"Left side is reactants.", a:"Concentration of reactants increases."}
+                ],
+                medium: [
+                    {q:"Explain WHY a system shifts right when you add a reactant, in terms of collision theory.", f:"Frequency of collisions", l:"More reactant = faster Rf.", a:"Adding reactant abruptly increases collision frequency of reactants (Rf > Rb). The system must make more product until Rf = Rb again."},
+                    {q:"For N2 + 3H2 <=> 2NH3, which way does equilibrium shift if pressure is decreased?", f:"Oppose drop = shift to more moles", l:"4 moles left, 2 moles right.", a:"Shifts LEFT, towards the side with more moles of gas (4 moles) to increase pressure."},
+                    {q:"For 2SO2 + O2 <=> 2SO3, how can you maximize the yield of SO3?", f:"Shift Right", l:"Need high pressure and remove product.", a:"Add excess SO2/O2, remove SO3 as it forms, or increase pressure."},
+                    {q:"If a reaction is blue on the left and red on the right, what happens visually if you heat an exothermic forward reaction?", f:"Exo forward means Endo backward", l:"Heat favours Endo.", a:"System shifts left to absorb heat. The mixture turns bluer."},
+                    {q:"Why does removing a product continuously drive a reaction to 100% completion?", f:"Rb = 0", l:"Le Chatelier forever.", a:"The backward reaction rate drops to zero because product is missing. The system constantly shifts right trying to replace it."},
+                    {q:"A(aq) + B(aq) <=> C(aq) + D(aq). What is the effect of adding water (dilution)?", f:"Conc drops equally", l:"Concentrations on both sides drop.", a:"No shift, assuming mole ratio is equal. If unequal, shifts to side with more aqueous particles."},
+                    {q:"Why is Le Chatelier's Principle considered a 'qualitative' rule?", f:"Predicts direction, not amount", l:"It tells you 'which way', not 'how much'.", a:"It only predicts the DIRECTION of the shift, it does not calculate the numerical concentration changes."},
+                    {q:"In an endothermic forward reaction, why does cooling decrease product yield?", f:"Favour Exo", l:"Cooling forces system to make heat.", a:"System opposes cooling by shifting left (exothermic direction), converting products back into reactants."},
+                    {q:"If you inject an inert gas like Argon at constant volume, what happens?", f:"Partial pressures unchanged", l:"Argon doesn't react.", a:"No effect. The concentrations/partial pressures of the reacting gases haven't changed."},
+                    {q:"Explain the effect of a catalyst using the concept of rates.", f:"Rf and Rb scale equally", l:"Multiplies both sides by same factor.", a:"It increases Rf and Rb by the exact same multiplier, hence they remain equal and position doesn't shift."}
+                ],
+                hard: [
+                    {q:"Use Le Chatelier to explain why people get altitude sickness (Hb + O2 <=> HbO2).", f:"Low pressure O<sub>2</sub>", l:"Less oxygen available at high altitude.", a:"At high altitude, O2 concentration is low. Equilibrium shifts left to replace it, lowering HbO2 (oxygenated blood), causing sickness."},
+                    {q:"N2O4 (colorless) <=> 2NO2 (brown). Forward is endothermic. You compress the gas syringe. Describe the immediate AND subsequent visual changes.", f:"Conc spikes, then shifts", l:"Smaller volume = darker first.", a:"Immediately: Turns darker brown (compression increases conc of all gases). Subsequently: Turns paler as equilibrium shifts LEFT (fewer moles) to oppose pressure."},
+                    {q:"In the carbonated water equilibrium CO2(g) + H2O(l) <=> H2CO3(aq) + heat, how do you make the fizziest drink?", f:"Shift Right", l:"Need more H2CO3 dissolved.", a:"High pressure (forces gas into liquid) and low temperature (favours exothermic forward reaction)."},
+                    {q:"C(s) + H2O(g) <=> CO(g) + H2(g). Which way does increased pressure shift this?", f:"Count GAS moles only", l:"Solid carbon doesn't count for pressure.", a:"Shifts LEFT. Left has 1 mole of gas, right has 2 moles. System moves to fewer gas moles."},
+                    {q:"If adding a catalyst doesn't change yield, why does industry spend millions on them?", f:"Kinetics = Money", l:"Time is money.", a:"They allow reactions to reach equilibrium much faster, and at lower temperatures, saving massive amounts of energy and time."},
+                    {q:"Consider a reaction where Delta H = 0. What effect does temperature have?", f:"No thermal preference", l:"Neither side is endo/exo.", a:"Absolutely no effect on the position of equilibrium, though it will speed up both rates."},
+                    {q:"Explain mathematically why adding solid reactant has no effect on equilibrium position.", f:"Solid concentration = constant", l:"Density of solid doesn't change.", a:"The concentration of a pure solid is constant (density). It does not change the collision frequency per unit volume in the gas/aqueous phase."},
+                    {q:"Why might an industrial process intentionally run at a condition that gives a POOR yield according to Le Chatelier?", f:"Rate vs Yield Compromise", l:"A slow 90% is worse than a fast 20%.", a:"Kinetics. Low temperature might give 99% yield but take 5 years. High temp gives 15% yield but takes 5 seconds. (They recycle unreacted gas)."},
+                    {q:"Chromate (yellow) <=> Dichromate (orange). Acidic conditions (H+) are on the left. What happens if you add NaOH?", f:"Neutralisation", l:"OH- removes H+.", a:"NaOH removes H+ ions (shifting left). The solution turns yellow."},
+                    {q:"Are Le Chatelier predictions always instantaneous? Explain.", f:"Reaction kinetics apply", l:"Shift still requires bonds to break.", a:"No. The system SHIFTS, but the speed of that shift is dictated by kinetics (Activation energy). A shift at low temp might be imperceptibly slow."}
+                ]
+            },
+            ind: {
+                easy: [
+                    {q:"What is the chemical equation for the Haber Process?", f:"N<sub>2</sub> + 3H<sub>2</sub> &rightleftharpoons; 2NH<sub>3</sub>", l:"Nitrogen plus hydrogen.", a:"N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rightleftharpoons; 2NH<sub>3</sub>(g)"},
+                    {q:"What is the catalyst used in the Haber Process?", f:"Fe", l:"Transition metal.", a:"Iron (Fe)."},
+                    {q:"What temperature is used in the Haber Process?", f:"450&deg;C", l:"Compromise temp.", a:"450&deg;C."},
+                    {q:"What pressure is used in the Haber Process?", f:"200 atm", l:"High pressure.", a:"200 atmospheres (20,000 kPa)."},
+                    {q:"Where does the Nitrogen for the Haber process come from?", f:"Air", l:"78% of atmosphere.", a:"Fractional distillation of liquid air."},
+                    {q:"What is the main product of the Contact Process used for?", f:"H<sub>2</sub>SO<sub>4</sub>", l:"Most produced chemical globally.", a:"Making Sulfuric Acid."},
+                    {q:"What is the key reversible equation in the Contact Process?", f:"2SO<sub>2</sub> + O<sub>2</sub> &rightleftharpoons; 2SO<sub>3</sub>", l:"Converting dioxide to trioxide.", a:"2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rightleftharpoons; 2SO<sub>3</sub>(g)"},
+                    {q:"What catalyst is used in the Contact Process?", f:"V<sub>2</sub>O<sub>5</sub>", l:"Vanadium.", a:"Vanadium(V) oxide."},
+                    {q:"What temperature is used in the Contact Process?", f:"450&deg;C", l:"Same as Haber.", a:"450&deg;C."},
+                    {q:"What pressure is used in the Contact Process?", f:"2 atm", l:"Very low.", a:"1-2 atmospheres (100-200 kPa)."}
+                ],
+                medium: [
+                    {q:"In the Haber process, why is 450C used even though it lowers yield?", f:"Compromise Temp", l:"Forward is exo, so low temp is best for yield.", a:"A lower temp gives better yield but is too slow. 450C is a compromise for a reasonable rate and acceptable yield."},
+                    {q:"In the Haber process, why don't they use 1000 atm pressure to get maximum yield?", f:"Economics & Safety", l:"Pipes would burst.", a:"Extremely high pressures require ultra-thick pipes and massive energy for compressors, which is too expensive and dangerous."},
+                    {q:"Where does the Hydrogen for the Haber process come from?", f:"CH<sub>4</sub> + H<sub>2</sub>O", l:"Fossil fuels.", a:"Usually from reacting methane (natural gas) with steam."},
+                    {q:"Why is the pressure in the Contact Process only 1-2 atm?", f:"Already ~99% yield", l:"Not worth the money.", a:"At 1-2 atm and 450C, the yield is already about 99%. Higher pressure would cost money for negligible gain."},
+                    {q:"What happens to the unreacted N2 and H2 in the Haber process?", f:"Recycling", l:"Don't waste it.", a:"It is cooled, the liquid ammonia is removed, and the unreacted gases are recycled back into the reactor."},
+                    {q:"In the Contact process, why is SO3 dissolved in concentrated H2SO4 instead of water?", f:"Highly exothermic mist", l:"Water boils violently.", a:"Adding SO3 directly to water is violently exothermic and creates a dangerous fog of acid. Dissolving in acid creates oleum, which is safely diluted."},
+                    {q:"What is 'Oleum'?", f:"H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>", l:"Fuming sulfuric acid.", a:"The product of dissolving SO3 in H2SO4 (H2S2O7), which is then safely diluted with water."},
+                    {q:"How is ammonia separated from the unreacted gases?", f:"Condensation", l:"Different boiling points.", a:"The mixture is cooled. Ammonia has a higher boiling point so it condenses to a liquid and is tapped off."},
+                    {q:"What are the main uses of Ammonia?", f:"NPK", l:"Plants need it.", a:"Fertilisers (ammonium nitrate), explosives, and cleaning products."},
+                    {q:"What are the main uses of Sulfuric Acid?", f:"Batteries, Detergents", l:"Universal industrial chemical.", a:"Fertilisers, car batteries, detergents, and paints."}
+                ],
+                hard: [
+                    {q:"Using Le Chatelier, explain exactly why high pressure increases NH3 yield.", f:"4 moles &rarr; 2 moles", l:"Oppose pressure.", a:"The left side has 4 moles of gas, right has 2. High pressure forces the system to oppose it by shifting right (fewer moles), maximizing NH3."},
+                    {q:"If the Haber catalyst is poisoned (e.g. by sulfur impurities), what happens to the equilibrium yield?", f:"Catalyst = Rate only", l:"Yield depends on thermodynamics.", a:"The equilibrium yield remains EXACTLY the same, but it will take much longer to reach it."},
+                    {q:"Explain the exact thermodynamic reason why 450C is chosen for Contact process (Forward Delta H = -196 kJ/mol).", f:"Exo = hates heat", l:"Le chatelier vs Maxwell Boltzmann", a:"Forward is exo, so low temp favours yield (Le Chatelier). But low temp means few particles have Ea (Maxwell-Boltzmann). 450C balances high rate with ~99% yield."},
+                    {q:"Why must the gases in the Haber process be purified before entering the reactor?", f:"Catalyst Poisoning", l:"Protects the expensive iron.", a:"Impurities like sulfur or CO can 'poison' the iron catalyst, binding to its active sites permanently and stopping it from working."},
+                    {q:"Calculate the theoretical atom economy of the Haber process.", f:"Atom Economy", l:"Is there any waste product?", a:"100%. All reactant atoms (N and H) end up in the desired product (NH3). There are no by-products."},
+                    {q:"In a chemical plant, why is the Haber reaction vessel made of very thick stainless steel?", f:"200 atm stress", l:"Safety first.", a:"To withstand the massive 20,000 kPa internal pressure and prevent explosions, and resist hydrogen embrittlement."},
+                    {q:"How does the continuous removal of liquefied ammonia affect the Haber equilibrium?", f:"Product removal", l:"Le chatelier drives it right.", a:"It decreases the concentration of products. The system never reaches true equilibrium, constantly shifting right to replace NH3, driving yield up."},
+                    {q:"Write the equation for forming Oleum, and then diluting it.", f:"SO<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> &rarr; H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>", l:"Two steps.", a:"1: SO3 + H2SO4 &rarr; H2S2O7. 2: H2S2O7 + H2O &rarr; 2H2SO4."},
+                    {q:"Why is Vanadium(V) oxide used in pellets rather than a single solid block?", f:"Surface Area", l:"Kinetics.", a:"Pellets provide a vastly larger surface area, providing more active sites for the SO2 and O2 gases to adsorb and react, increasing rate."},
+                    {q:"If energy costs double globally, how might the Haber process parameters be adjusted?", f:"Lower Pressure/Temp", l:"Save money, sacrifice rate/yield.", a:"They might lower the pressure (saving compressor electricity) or lower the temperature, accepting a lower yield/slower rate to maintain profitability."}
+                ]
+            }
+        };
+
+        // Navigation Logic
+        function navigate(sectionId) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white', 'border-l-4', 'border-brand-500');
+                if(btn.getAttribute('data-target') === sectionId) {
+                    btn.classList.add('bg-slate-800', 'text-white', 'border-l-4', 'border-brand-500');
+                }
+            });
+
+            if (window.innerWidth < 1024) toggleMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if(sectionId === 'rate-intro') {
+                if(!rateChart) initChart();
+                updateChart();
+            }
+
+            // Auto-load "Easy" Q&A tab if navigating to a section with Q&A
+            const qaMap = {'energetics': 'energetics', 'rate-intro': 'rate', 'equilibrium': 'eq', 'lechatelier': 'lcp', 'industrial': 'ind'};
+            if(qaMap[sectionId]) {
+                const btn = document.querySelector(`#qa-container-${qaMap[sectionId]}`).previousElementSibling.firstElementChild;
+                renderQA(qaMap[sectionId], 'easy', btn);
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+
+        // Q&A Rendering Logic
+        function renderQA(section, difficulty, btn) {
+            // Update Tab styling
+            const tabs = btn.parentElement.children;
+            for(let t of tabs) {
+                t.classList.remove('bg-white', 'text-brand-600');
+                t.classList.add('bg-slate-200', 'text-slate-600');
+            }
+            btn.classList.remove('bg-slate-200', 'text-slate-600');
+            btn.classList.add('bg-white', 'text-brand-600');
+
+            const container = document.getElementById(`qa-container-${section}`);
+            container.innerHTML = '';
+            
+            const data = db[section][difficulty];
+            data.forEach((item, index) => {
+                const html = `
+                    <div class="qa-card bg-white border border-slate-200 rounded-lg shadow-sm">
+                        <button onclick="this.parentElement.classList.toggle('open')" class="w-full text-left p-4 focus:outline-none flex justify-between items-center hover:bg-slate-50 transition">
+                            <span class="font-bold text-slate-700 text-sm"><span class="text-brand-500 mr-2">Q${index+1}.</span> ${item.q}</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-sm"></i>
+                        </button>
+                        <div class="qa-answer px-4 pb-0 bg-slate-50 text-sm border-t border-slate-100">
+                            <div class="mb-3">
+                                <span class="uppercase text-[10px] font-bold text-slate-400 tracking-wider">Formula / Principle</span>
+                                <p class="font-mono text-brand-600 bg-brand-50 inline-block px-2 py-1 rounded mt-1">${item.f}</p>
+                            </div>
+                            <div class="mb-3">
+                                <span class="uppercase text-[10px] font-bold text-slate-400 tracking-wider">Logic</span>
+                                <p class="text-slate-600">${item.l}</p>
+                            </div>
+                            <div class="pb-4">
+                                <span class="uppercase text-[10px] font-bold text-slate-400 tracking-wider">Answer</span>
+                                <p class="font-bold text-slate-800">${item.a}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // Rate Kinetics Simulator (Chart.js)
+        let rateChart;
+        function calculateKinetics(temp, conc, sa, catalyst) {
+            let maxVol = 300 * conc; // Concentration dictates final yield
+            let Ea = catalyst ? 40 : 60; // Catalyst lowers Activation Energy
+            // Simplified Arrhenius-like rate constant
+            let k = (sa * 0.5) * Math.exp(-Ea / (8.314 * (temp + 273))) * 100000; 
+            
+            let data = [];
+            for(let t=0; t<=60; t+=2) {
+                // First order kinetics simulation: V(t) = Vmax * (1 - e^(-kt))
+                let v = maxVol * (1 - Math.exp(-k * t));
+                data.push({x: t, y: v > maxVol*0.99 ? maxVol : v}); // Cap at max
+            }
+            return {data: data, max: maxVol, rate: k};
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('rateChart').getContext('2d');
+            const sim = calculateKinetics(20, 1.0, 1, false);
+            
+            rateChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 31}, (_, i) => i * 2),
+                    datasets: [{
+                        label: 'Volume of Gas (cm³)',
+                        data: sim.data.map(d => d.y),
+                        borderColor: '#0ea5e9',
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for mobile canvas constraints
+                    animation: { duration: 400 },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 650, 
+                            title: { display: true, text: 'Volume (cm³)' } 
+                        },
+                        x: { 
+                            title: { display: true, text: 'Time (s)' } 
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateChart() {
+            if(!rateChart) return;
+            
+            let temp = parseFloat(document.getElementById('temp-slider').value);
+            let conc = parseFloat(document.getElementById('conc-slider').value);
+            let sa = parseFloat(document.getElementById('sa-slider').value);
+            let cat = document.getElementById('catalyst-check').checked;
+
+            document.getElementById('temp-val').innerHTML = temp + '&deg;C';
+            document.getElementById('conc-val').innerHTML = conc.toFixed(1) + ' mol/dm<sup>3</sup>';
+            
+            const saMap = {1: 'Chunks', 2: 'Chips', 3: 'Powder'};
+            document.getElementById('sa-val').innerText = saMap[sa];
+
+            let sim = calculateKinetics(temp, conc, sa, cat);
+            
+            rateChart.data.datasets[0].data = sim.data.map(d => d.y);
+            rateChart.update();
+
+            // Update insight text based on speed
+            let insight = document.getElementById('insight-text');
+            if(sim.rate > 0.15) {
+                insight.innerHTML = "<i class='fa-solid fa-gauge-high text-red-500 mr-2'></i> Reaction is <strong>very fast</strong>. Steep initial gradient. Finishes quickly.";
+            } else if (sim.rate < 0.03) {
+                insight.innerHTML = "<i class='fa-solid fa-gauge text-blue-500 mr-2'></i> Reaction is <strong>slow</strong>. Gentle initial gradient. Takes a long time to finish.";
+            } else {
+                insight.innerHTML = "<i class='fa-solid fa-gauge text-emerald-500 mr-2'></i> Reaction is proceeding at a <strong>moderate</strong> rate.";
+            }
+        }
+
+        // Initialize App
+        navigate('home');
+
+    </script>
+</body>
+          </html>
