@@ -353,7 +353,7 @@
                     <div id="qa-container-energetics" class="space-y-2 max-h-[600px] overflow-y-auto custom-scrollbar pr-2"></div>
                 </div>
             </div>
-        </section>
+        <div class="mt-6 p-5 rounded-xl bg-white border border-slate-200"><h4 class="font-bold text-slate-900 mb-2">Worked example: bond-energy calculation</h4><p class="text-slate-700 mb-2">Use the relationship:</p><p class="text-center font-semibold text-slate-900 my-3">ΔH = total energy to break bonds − total energy released when bonds form</p><p class="text-slate-700">For H₂ + Cl₂ → 2HCl, suppose the bond energies supplied are H–H = 436 kJ/mol, Cl–Cl = 243 kJ/mol and H–Cl = 432 kJ/mol.</p><p class="text-slate-700 mt-2">Bonds broken = 436 + 243 = 679 kJ/mol. Bonds formed = 2 × 432 = 864 kJ/mol.</p><p class="text-slate-700 mt-2">ΔH = 679 − 864 = <strong>−185 kJ/mol</strong>. The negative value means the reaction is exothermic.</p></div></section>
 
         <!-- ==========================================
              SECTION: RATE OF REACTION
@@ -614,7 +614,7 @@
                                 </li>
                                 <li>
                                     <strong class="text-slate-800">Pressure: 20,000 kPa (200 atm)</strong><br>
-                                    <span class="text-slate-600">High pressure favours the right (4 moles &rarr; 2 moles) for higher yield, and increases rate. Compromise: Too high is dangerously explosive and expensive to pipe.</span>
+                                    <span class="text-slate-600">High pressure favours the right (4 moles &rarr; 2 moles) for higher yield, and increases rate. Compromise: Very high pressures require stronger, more expensive equipment and more energy for compression, and increase the consequences of leaks or equipment failure.</span>
                                 </li>
                                 <li>
                                     <strong class="text-slate-800">Temperature: 450&deg;C</strong><br>
@@ -705,7 +705,7 @@
                     {q:"What is the unit usually used for enthalpy change?", f:"kJ / mol", l:"Kilojoules per mole of substance.", a:"kJ/mol"}
                 ],
                 hard: [
-                    {q:"If the forward reaction is exothermic, what can be said about the activation energy of the reverse reaction?", f:"E<sub>a(reverse)</sub> = E<sub>a(forward)</sub> + |&Delta;H|", l:"To go backward, you must climb up the &Delta;H gap PLUS the original Ea.", a:"It is significantly larger than the forward activation energy."},
+                    {q:"If the forward reaction is exothermic, what can be said about the activation energy of the reverse reaction?", f:"E<sub>a(reverse)</sub> = E<sub>a(forward)</sub> + |&Delta;H|", l:"To go backward, you must climb up the &Delta;H gap PLUS the original Ea.", a:"It shifts in the endothermic direction, towards the reactants if the forward reaction is exothermic."},
                     {q:"Explain why neutralisation between a strong acid and strong base always has a similar &Delta;H (-57 kJ/mol).", f:"H<sup>+</sup><sub>(aq)</sub> + OH<sup>-</sup><sub>(aq)</sub> &rarr; H<sub>2</sub>O<sub>(l)</sub>", l:"The actual chemical reaction happening is identical regardless of the spectator ions.", a:"It is always the exact same bond making process forming water molecules."},
                     {q:"A gas mixture is sparked, causing a massive explosion. Why doesn't it react before the spark?", f:"Ambient Temp &lt; E<sub>a</sub>", l:"The molecules collide, but not with enough energy to break initial bonds.", a:"The spark provides the necessary activation energy to overcome the initial barrier."},
                     {q:"Reaction A has &Delta;H = -50kJ, Reaction B has &Delta;H = -500kJ. Does Reaction B happen faster?", f:"Rate &ne; Thermodynamics", l:"&Delta;H dictates how much energy is released, not the speed. Speed depends on E<sub>a</sub>.", a:"Not necessarily; rate depends on activation energy, not overall enthalpy change."},
@@ -720,7 +720,7 @@
             rate: {
                 easy: [
                     {q:"Define Rate of Reaction.", f:"Rate = &Delta;Amount / Time", l:"Measure of how fast reactants are used up or products formed.", a:"Change in concentration/mass/volume per unit time."},
-                    {q:"Describe collision theory using the four syllabus factors.", f:"Collision Theory", l:"Must collide, correct orientation, enough energy.", a:"The number of particles per unit volume, the frequency of collisions, the particles' kinetic energy and the activation energy needed for reaction."},
+                    {q:"Describe collision theory using the four syllabus factors.", f:"Collision Theory", l:"Describe collision theory using the four syllabus factors.", a:"The number of particles per unit volume, the frequency of collisions, the particles' kinetic energy and the activation energy needed for reaction."},
                     {q:"What is Activation Energy (Ea)?", f:"E &ge; E<sub>a</sub>", l:"The barrier to reaction.", a:"Minimum kinetic energy required for colliding particles to react."},
                     {q:"How does temperature affect rate?", f:"Rate &propto; Temp", l:"Particles move faster and hit harder.", a:"Increases rate."},
                     {q:"How does concentration affect rate?", f:"Rate &propto; Conc", l:"More particles in the same space.", a:"Increases rate."},
@@ -811,7 +811,7 @@
                     {q:"For N2 + 3H2 <=> 2NH3, which way does equilibrium shift if pressure is decreased?", f:"Oppose drop = shift to more moles", l:"4 moles left, 2 moles right.", a:"Shifts LEFT, towards the side with more moles of gas (4 moles) to increase pressure."},
                     {q:"For 2SO2 + O2 <=> 2SO3, how can you maximize the yield of SO3?", f:"Shift Right", l:"Need high pressure and remove product.", a:"Add excess SO2/O2, remove SO3 as it forms, or increase pressure."},
                     {q:"If a reaction is blue on the left and red on the right, what happens visually if you heat an exothermic forward reaction?", f:"Exo forward means Endo backward", l:"Heat favours Endo.", a:"System shifts left to absorb heat. The mixture turns bluer."},
-                    {q:"Why does removing a product continuously drive a reaction to 100% completion?", f:"Rb = 0", l:"Le Chatelier forever.", a:"Removing product shifts the equilibrium position towards products, but the reverse reaction does not necessarily stop and the process does not automatically reach 100% conversion."},
+                    {q:"What happens to the equilibrium position when a product is removed?", f:"Concentration change", l:"Apply Le Chatelier's principle.", a:"The equilibrium shifts towards products to oppose the decrease in product concentration. A new equilibrium may be established; 100% conversion is not guaranteed."},
                     {q:"A(aq) + B(aq) <=> C(aq) + D(aq). What is the effect of adding water (dilution)?", f:"Conc drops equally", l:"Concentrations on both sides drop.", a:"No shift, assuming mole ratio is equal. If unequal, shifts to side with more aqueous particles."},
                     {q:"Why is Le Chatelier's Principle considered a 'qualitative' rule?", f:"Predicts direction, not amount", l:"It tells you 'which way', not 'how much'.", a:"It only predicts the DIRECTION of the shift, it does not calculate the numerical concentration changes."},
                     {q:"In an endothermic forward reaction, why does cooling decrease product yield?", f:"Favour Exo", l:"Cooling forces system to make heat.", a:"System opposes cooling by shifting left (exothermic direction), converting products back into reactants."},
@@ -821,7 +821,7 @@
                 hard: [
                     {q:"Use Le Chatelier to explain why people get altitude sickness (Hb + O2 <=> HbO2).", f:"Low pressure O<sub>2</sub>", l:"Less oxygen available at high altitude.", a:"For a gaseous equilibrium, use the balanced equation to compare the number of gas molecules on each side. Increasing pressure favours the side with fewer gas molecules; decreasing pressure favours the side with more."},
                     {q:"N2O4 (colorless) <=> 2NO2 (brown). Forward is endothermic. You compress the gas syringe. Describe the immediate AND subsequent visual changes.", f:"Conc spikes, then shifts", l:"Smaller volume = darker first.", a:"Immediately: Turns darker brown (compression increases conc of all gases). Subsequently: Turns paler as equilibrium shifts LEFT (fewer moles) to oppose pressure."},
-                    {q:"In the carbonated water equilibrium CO2(g) + H2O(l) <=> H2CO3(aq) + heat, how do you make the fizziest drink?", f:"Shift Right", l:"Need more H2CO3 dissolved.", a:"Use the balanced equation and the stated enthalpy change: increasing pressure favours the side with fewer gas molecules, while increasing temperature favours the endothermic direction."},
+                    {q:"For an exothermic forward reaction, what happens to equilibrium when temperature is increased?", f:"Shift Right", l:"Need more H2CO3 dissolved.", a:"Use the balanced equation and the stated enthalpy change: increasing pressure favours the side with fewer gas molecules, while increasing temperature favours the endothermic direction."},
                     {q:"C(s) + H2O(g) <=> CO(g) + H2(g). Which way does increased pressure shift this?", f:"Count GAS moles only", l:"Solid carbon doesn't count for pressure.", a:"Shifts LEFT. Left has 1 mole of gas, right has 2 moles. System moves to fewer gas moles."},
                     {q:"If adding a catalyst doesn't change yield, why does industry spend millions on them?", f:"Kinetics = Money", l:"Time is money.", a:"They increase the rates of the forward and reverse reactions, so equilibrium is reached more quickly. They do not alter the equilibrium position; the operating temperature is chosen by balancing rate, yield, safety and cost."},
                     {q:"Consider a reaction where Delta H = 0. What effect does temperature have?", f:"No thermal preference", l:"Neither side is endo/exo.", a:"Absolutely no effect on the position of equilibrium, though it will speed up both rates."},
@@ -834,7 +834,7 @@
             ind: {
                 easy: [
                     {q:"What is the chemical equation for the Haber Process?", f:"N<sub>2</sub> + 3H<sub>2</sub> &rightleftharpoons; 2NH<sub>3</sub>", l:"Nitrogen plus hydrogen.", a:"N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rightleftharpoons; 2NH<sub>3</sub>(g)"},
-                    {q:"What is the catalyst used in the Haber Process?", f:"Fe", l:"Transition metal.", a:"Iron (Fe)."},
+                    {q:"What is the balanced equation for the Haber Process?", f:"Fe", l:"Transition metal.", a:"N₂(g) + 3H₂(g) ⇌ 2NH₃(g)."},
                     {q:"What temperature is used in the Haber Process?", f:"450&deg;C", l:"Compromise temp.", a:"450&deg;C."},
                     {q:"What pressure is used in the Haber Process?", f:"200 atm", l:"High pressure.", a:"200 atmospheres (20,000 kPa)."},
                     {q:"Where does the Nitrogen for the Haber process come from?", f:"Air", l:"78% of atmosphere.", a:"Fractional distillation of liquid air."},
@@ -848,10 +848,10 @@
                     {q:"In the Haber process, why is 450C used even though it lowers yield?", f:"Compromise Temp", l:"Forward is exo, so low temp is best for yield.", a:"A lower temp gives better yield but is too slow. 450C is a compromise for a reasonable rate and acceptable yield."},
                     {q:"In the Haber process, why don't they use 1000 atm pressure to get maximum yield?", f:"Economics & Safety", l:"Pipes would burst.", a:"Extremely high pressures require ultra-thick pipes and massive energy for compressors, which is too expensive and dangerous."},
                     {q:"Where does the Hydrogen for the Haber process come from?", f:"CH<sub>4</sub> + H<sub>2</sub>O", l:"Fossil fuels.", a:"Usually from reacting methane (natural gas) with steam."},
-                    {q:"Why is the pressure in the Contact Process only 1-2 atm?", f:"Already ~99% yield", l:"Not worth the money.", a:"The typical pressure is 200 kPa (2 atm). Higher pressure favours SO₃ because the product side has fewer gas molecules, but the extra cost and safety demands of higher-pressure equipment make the typical pressure an economic compromise."},
-                    {q:"What happens to the unreacted N2 and H2 in the Haber process?", f:"Recycling", l:"Don't waste it.", a:"It is cooled, the liquid ammonia is removed, and the unreacted gases are recycled back into the reactor."},
+                    {q:"Why is the typical Contact Process pressure about 200 kPa (2 atm) rather than much higher?", f:"Economic compromise", l:"Consider yield, equipment and safety.", a:"Higher pressure favours SO₃ because there are fewer gas molecules on the product side. Much higher pressure would require more expensive equipment and compression and would increase safety demands, so 200 kPa is a compromise."},
+                    {q:"What are the sources of nitrogen and hydrogen in the Haber process?", f:"Recycling", l:"Don't waste it.", a:"Nitrogen is obtained from air and hydrogen is obtained from methane (natural gas)."},
                     {q:"State the typical temperature, pressure and catalyst used in the Contact Process.", f:"Contact conditions", l:"Learn the three typical conditions.", a:"450 °C, 200 kPa (2 atm) and a vanadium(V) oxide catalyst."},
-                    {q:"What catalyst is used in the Contact Process?", f:"Contact catalyst", l:"Recall the catalyst.", a:"Vanadium(V) oxide (V₂O₅)."},
+                    {q:"What catalyst is used in the Contact Process?", f:"Contact catalyst", l:"Recall the catalyst.", a:"450 °C, 200 kPa (2 atm) and a vanadium(V) oxide catalyst."},
                     {q:"What are the sources of the reactants in the Haber Process?", f:"Haber reactant sources", l:"State both sources.", a:"Nitrogen comes from air; hydrogen comes from methane (natural gas)."},
                     {q:"Write the balanced equation for the Haber Process.", f:"Haber equation", l:"Use the reversible arrow and state symbols.", a:"N₂(g) + 3H₂(g) ⇌ 2NH₃(g)."},
                     {q:"What are the main uses of Sulfuric Acid?", f:"Batteries, Detergents", l:"Universal industrial chemical.", a:"Fertilisers, car batteries, detergents, and paints."}
@@ -866,7 +866,7 @@
                     {q:"State the typical conditions used in the Haber process.", f:"Haber conditions", l:"Memorise the syllabus values.", a:"450 °C, 20 000 kPa (200 atm) and an iron catalyst."},
                     {q:"Write the balanced equation for the Contact Process conversion of sulfur dioxide to sulfur trioxide.", f:"Contact Process equation", l:"Balance atoms on both sides.", a:"2SO₂(g) + O₂(g) ⇌ 2SO₃(g)."},
                     {q:"What is the role of vanadium(V) oxide in the Contact Process?", f:"Catalyst role", l:"State the effect on activation energy and rate.", a:"It is a catalyst. It provides an alternative pathway with lower activation energy and increases the reaction rate without changing the equilibrium position."},
-                    {q:"If energy costs double globally, how might the Haber process parameters be adjusted?", f:"Lower Pressure/Temp", l:"Save money, sacrifice rate/yield.", a:"They might lower the pressure (saving compressor electricity) or lower the temperature, accepting a lower yield/slower rate to maintain profitability."}
+                    {q:"If energy costs double globally, how might the Haber process parameters be adjusted?", f:"Lower Pressure/Temp", l:"Save money, sacrifice rate/yield.", a:"They may adjust the operating conditions to balance rate, yield, safety and cost. Any change must be justified using the effect on reaction rate and equilibrium position."}
                 ]
             }
         };
